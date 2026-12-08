@@ -1,4 +1,4 @@
-const $=(s,r=document)=>r.querySelector(s), esc=t=>t;
+const $=(s,r=document)=>r.querySelector(s);
 // Career path chart
 const A=2018,Z=2027,pc=y=>((y-A)/(Z-A)*100).toFixed(2);
 const bars=[
@@ -42,5 +42,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('.kpi b').forEach(e=>io.observe(e));
 const links=[...document.querySelectorAll('#nav a')];
 const so2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>so2.observe(s));
+document.querySelectorAll('section[id],#edu').forEach(s=>so2.observe(s));
+// Theme toggle
+const thm=$('#thm'),root=document.documentElement;
+try{const saved=localStorage.getItem('theme');if(saved)root.dataset.theme=saved}catch(e){}
+function syncTheme(){const light=root.dataset.theme==='light';
+ thm.textContent=light?'\u263E':'\u2600';
+ thm.setAttribute('aria-pressed',String(light));
+ thm.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme')}
+thm.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';
+ root.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}syncTheme()});
+syncTheme();
 $('#yr').textContent=new Date().getFullYear();
